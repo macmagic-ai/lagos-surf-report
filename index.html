@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lagos Surf Report — 10 May 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #0a0e1a;
+    color: #f0f2f8;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    background: linear-gradient(135deg, #0a1628 0%, #0d2137 40%, #0a0e1a 100%);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 50% 80%, rgba(0,200,180,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .wave-lines {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 200px;
+    overflow: hidden;
+    opacity: 0.3;
+  }
+  .wave-lines svg { width: 200%; height: 100%; animation: waveSlide 8s linear infinite; }
+  @keyframes waveSlide { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .badge {
+    display: inline-block;
+    background: rgba(0,200,180,0.15);
+    border: 1px solid rgba(0,200,180,0.3);
+    color: #3cddd2;
+    padding: 0.4rem 1.2rem;
+    border-radius: 2rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeIn 0.8s ease-out;
+  }
+  h1 {
+    font-size: clamp(3rem, 10vw, 6rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, #3cddd2 0%, #64b5f6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: slideUp 0.6s ease-out;
+  }
+  .subtitle {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-weight: 300;
+    color: #8a94a8;
+    margin-bottom: 0.5rem;
+    animation: slideUp 0.6s ease-out 0.1s both;
+  }
+  .date {
+    font-size: 1.1rem;
+    color: #d4a843;
+    font-weight: 600;
+    margin-bottom: 3rem;
+    animation: slideUp 0.6s ease-out 0.2s both;
+  }
+  .verdict {
+    display: inline-block;
+    background: linear-gradient(135deg, rgba(0,255,180,0.12) 0%, rgba(0,200,255,0.08) 100%);
+    border: 1px solid rgba(0,255,180,0.25);
+    border-radius: 1rem;
+    padding: 1.5rem 3rem;
+    margin-bottom: 2rem;
+    animation: slideUp 0.6s ease-out 0.3s both;
+  }
+  .verdict h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #00ffb4;
+    letter-spacing: 0.05em;
+  }
+  .verdict p {
+    color: #8a94a8;
+    font-size: 1.1rem;
+    margin-top: 0.3rem;
+  }
+  .location {
+    color: #5a6478;
+    font-size: 0.9rem;
+    animation: slideUp 0.6s ease-out 0.4s both;
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  /* Stats Grid */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    max-width: 900px;
+    margin: 0 auto 4rem;
+    padding: 0 1.5rem;
+  }
+  .stat-card {
+    background: rgba(20, 30, 50, 0.6);
+    border: 1px solid rgba(60, 221, 210, 0.1);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    text-align: center;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .stat-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(60, 221, 210, 0.3);
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #5a6478;
+    margin-bottom: 0.5rem;
+  }
+  .stat-value {
+    font-size: 2.8rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .stat-note {
+    font-size: 0.85rem;
+    color: #6a7488;
+  }
+  .cyan { color: #3cddd2; }
+  .gold { color: #d4a843; }
+  .blue { color: #64b5f6; }
+  .neon { color: #00ffb4; }
+  .amber { color: #f0963c; }
+  .white { color: #f0f2f8; }
+
+  /* Timeline */
+  .timeline-section {
+    max-width: 700px;
+    margin: 0 auto 4rem;
+    padding: 0 1.5rem;
+  }
+  .section-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #d4a843;
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, #3cddd2, #64b5f6, rgba(100,181,246,0.1));
+  }
+  .tl-item {
+    position: relative;
+    padding: 1rem 0 1.5rem 1.5rem;
+    animation: fadeIn 0.6s ease-out both;
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -2rem;
+    top: 1.4rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #3cddd2;
+    border: 2px solid #0a0e1a;
+  }
+  .tl-time {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #d4a843;
+    margin-bottom: 0.3rem;
+  }
+  .tl-data {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .tl-height {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #f0f2f8;
+  }
+  .tl-feet {
+    font-size: 0.95rem;
+    color: #5a6478;
+  }
+  .tl-status {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 0.2rem 0.6rem;
+    border-radius: 0.3rem;
+  }
+  .tl-status.peak { background: rgba(0,255,180,0.15); color: #00ffb4; }
+  .tl-status.pumping { background: rgba(240,150,60,0.15); color: #f0963c; }
+  .tl-status.holding { background: rgba(60,221,210,0.15); color: #3cddd2; }
+  .tl-status.easing { background: rgba(100,181,246,0.15); color: #64b5f6; }
+  .tl-status.mellow { background: rgba(140,155,180,0.1); color: #8a94a8; }
+
+  /* Webcam */
+  .webcam-section {
+    max-width: 900px;
+    margin: 0 auto 4rem;
+    padding: 0 1.5rem;
+    text-align: center;
+  }
+  .webcam-img {
+    width: 100%;
+    border-radius: 1rem;
+    border: 1px solid rgba(60,221,210,0.15);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .webcam-caption {
+    color: #5a6478;
+    font-size: 0.85rem;
+    margin-top: 0.8rem;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    border-top: 1px solid rgba(60,221,210,0.08);
+    color: #3a4458;
+    font-size: 0.8rem;
+  }
+  footer a { color: #3cddd2; text-decoration: none; }
+
+  /* Scroll animations */
+  .animate-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+  .animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="wave-lines">
+    <svg viewBox="0 0 2000 200" preserveAspectRatio="none">
+      <path d="M0,100 Q250,50 500,100 T1000,100 T1500,100 T2000,100" stroke="rgba(60,221,210,0.4)" stroke-width="2" fill="none"/>
+      <path d="M0,130 Q250,80 500,130 T1000,130 T1500,130 T2000,130" stroke="rgba(100,181,246,0.3)" stroke-width="1.5" fill="none"/>
+      <path d="M0,160 Q250,120 500,160 T1000,160 T1500,160 T2000,160" stroke="rgba(60,221,210,0.2)" stroke-width="1" fill="none"/>
+    </svg>
+  </div>
+
+  <div class="badge">Live Report</div>
+  <h1>LAGOS</h1>
+  <p class="subtitle">Surf Report</p>
+  <p class="date">10 May 2026</p>
+
+  <div class="verdict">
+    <h2>RIDEABLE</h2>
+    <p>Waist to chest · Mushy but fun</p>
+  </div>
+
+  <p class="location">Praia de Porto Mós · Algarve, Portugal</p>
+</section>
+
+<section class="stats animate-on-scroll">
+  <div class="stat-card">
+    <div class="stat-label">Wave Height</div>
+    <div class="stat-value cyan">1.6m</div>
+    <div class="stat-note">5'5" · SW Swell</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Water Temp</div>
+    <div class="stat-value blue">15.8°C</div>
+    <div class="stat-note">Full wetsuit needed</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Wind</div>
+    <div class="stat-value gold">SW 12</div>
+    <div class="stat-note">kts · Offshore cleanup</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Sea State</div>
+    <div class="stat-value amber">4</div>
+    <div class="stat-note">Moderate force</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Visibility</div>
+    <div class="stat-value neon">12 km</div>
+    <div class="stat-note">Clear horizon</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Salinity</div>
+    <div class="stat-value white">35.8‰</div>
+    <div class="stat-note">Standard Atlantic</div>
+  </div>
+</section>
+
+<section class="timeline-section animate-on-scroll">
+  <h3 class="section-title">Today's Timeline</h3>
+  <div class="timeline">
+    <div class="tl-item" style="animation-delay:0.1s">
+      <div class="tl-time">06:00</div>
+      <div class="tl-data">
+        <span class="tl-height">1.60m</span>
+        <span class="tl-feet">5'3"</span>
+        <span class="tl-status peak">PEAK SWELL</span>
+      </div>
+    </div>
+    <div class="tl-item" style="animation-delay:0.2s">
+      <div class="tl-time">09:00</div>
+      <div class="tl-data">
+        <span class="tl-height">1.57m</span>
+        <span class="tl-feet">5'2"</span>
+        <span class="tl-status pumping">STILL PUMPING</span>
+      </div>
+    </div>
+    <div class="tl-item" style="animation-delay:0.3s">
+      <div class="tl-time">12:00</div>
+      <div class="tl-data">
+        <span class="tl-height">1.55m</span>
+        <span class="tl-feet">5'1"</span>
+        <span class="tl-status holding">HOLDING</span>
+      </div>
+    </div>
+    <div class="tl-item" style="animation-delay:0.4s">
+      <div class="tl-time">15:00</div>
+      <div class="tl-data">
+        <span class="tl-height">1.51m</span>
+        <span class="tl-feet">4'11"</span>
+        <span class="tl-status easing">EASING</span>
+      </div>
+    </div>
+    <div class="tl-item" style="animation-delay:0.5s">
+      <div class="tl-time">18:00</div>
+      <div class="tl-data">
+        <span class="tl-height">1.44m</span>
+        <span class="tl-feet">4'9"</span>
+        <span class="tl-status easing">CALMING</span>
+      </div>
+    </div>
+    <div class="tl-item" style="animation-delay:0.6s">
+      <div class="tl-time">21:00</div>
+      <div class="tl-data">
+        <span class="tl-height">1.36m</span>
+        <span class="tl-feet">4'6"</span>
+        <span class="tl-status mellow">MELLOW</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="webcam-section animate-on-scroll">
+  <h3 class="section-title">Live Webcam</h3>
+  <img class="webcam-img" src="lagos_webcam.png" alt="Lagos Praia de Porto Mós webcam" />
+  <p class="webcam-caption">Praia de Porto Mós — view from Campimar Restaurant</p>
+</section>
+
+<footer>
+  <p>Lagos Surf Report · 10 May 2026</p>
+  <p style="margin-top:0.5rem">Data: <a href="https://seatemperature.info/portugal/lagos-waves-forecast.html">seatemperature.info</a> · Webcam: <a href="https://www.skylinewebcams.com/en/webcam/portugal/algarve/lagos/lagos-portugal.html">SkylineWebcams</a></p>
+</footer>
+
+<script>
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
